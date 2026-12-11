@@ -92,7 +92,7 @@ Work is ordered by risk: security and money first, then correctness, then operab
 14. **P2-7 Env hygiene** — complete `.env.example` + `env.js` declarations.
 15. **P2-8 Sentry wiring** — add `instrumentation.ts` / `instrumentation-client.ts`, sane trace sampling (found during implementation).
 
-### Suggested merge order
+### Merge order (completed 2026-12-11)
 1. #6 (lint) and #7 (tests), then #8 (CI), so every later PR is checked by CI.
 2. Security/billing: #2, #3, #4, #5. Set `ADMIN_PASSWORD` and `PAYPAL_WEBHOOK_ID` first.
 3. #9 (migrations). Run the one-time `migrate resolve` step from `docs/DATABASE.md`.
@@ -118,22 +118,22 @@ Legend: ⬜ todo · 🟨 in progress · ✅ PR opened · 🟩 merged
 
 | ID | Item | Branch | PR | Status |
 |---|---|---|---|---|
-| P0 | Audit + this plan | `claude/project-production-readiness-q4pi9w` | — | ✅ |
-| P1-1 | Harden admin credentials login | `claude/prod-admin-auth` | [#2](https://github.com/procoder257/ppt-ai/pull/2) | ✅ |
-| P1-2 | PayPal webhook verification + event parsing + idempotency | `claude/prod-paypal-webhook` | [#3](https://github.com/procoder257/ppt-ai/pull/3) | ✅ |
-| P1-3 | Subscription activation ownership + no stack leak | `claude/prod-paypal-ownership` | [#4](https://github.com/procoder257/ppt-ai/pull/4) | ✅ |
-| P1-4 | AI routes: validation, rate limit, provider lock (quota → follow-up) | `claude/prod-ai-route-hardening` | [#5](https://github.com/procoder257/ppt-ai/pull/5) | ✅ |
-| P1-5 | Fix ThinkingDisplay hook bug + lint errors | `claude/prod-lint-fixes` | [#6](https://github.com/procoder257/ppt-ai/pull/6) | ✅ |
-| P1-6 | Vitest runs without secrets | `claude/prod-test-harness` | [#7](https://github.com/procoder257/ppt-ai/pull/7) | ✅ |
-| P1-7 | GitHub Actions CI | `claude/prod-ci` | [#8](https://github.com/procoder257/ppt-ai/pull/8) | ✅ |
-| P2-1 | Prisma baseline migration + indexes | `claude/prod-db-migrations` | [#9](https://github.com/procoder257/ppt-ai/pull/9) | ✅ |
-| P2-2 | `/api/health` endpoint | `claude/prod-health-headers` | [#10](https://github.com/procoder257/ppt-ai/pull/10) | ✅ |
-| P2-3 | Security headers | `claude/prod-health-headers` | [#10](https://github.com/procoder257/ppt-ai/pull/10) | ✅ |
-| P2-4 | Remove PII/noisy middleware logs | `claude/prod-middleware-logs` | [#11](https://github.com/procoder257/ppt-ai/pull/11) | ✅ |
-| P2-5 | Private custom theme leak | `claude/prod-theme-access` | [#12](https://github.com/procoder257/ppt-ai/pull/12) | ✅ |
-| P2-6 | Contact-sales validation, rate limit, email | `claude/prod-contact-sales` | [#13](https://github.com/procoder257/ppt-ai/pull/13) | ✅ |
-| P2-7 | `.env.example` + `env.js` completeness | `claude/prod-env-hygiene` | [#14](https://github.com/procoder257/ppt-ai/pull/14) | ✅ |
-| P2-8 | Sentry never initialized (no `instrumentation.ts`, client DSN unreadable) | `claude/prod-sentry-instrumentation` | [#15](https://github.com/procoder257/ppt-ai/pull/15) | ✅ |
+| P0 | Audit + this plan | `claude/project-production-readiness-q4pi9w` | [#16](https://github.com/procoder257/ppt-ai/pull/16) | 🟩 |
+| P1-1 | Harden admin credentials login | `claude/prod-admin-auth` | [#2](https://github.com/procoder257/ppt-ai/pull/2) | 🟩 |
+| P1-2 | PayPal webhook verification + event parsing + idempotency | `claude/prod-paypal-webhook` | [#3](https://github.com/procoder257/ppt-ai/pull/3) | 🟩 |
+| P1-3 | Subscription activation ownership + no stack leak | `claude/prod-paypal-ownership` | [#4](https://github.com/procoder257/ppt-ai/pull/4) | 🟩 |
+| P1-4 | AI routes: validation, rate limit, provider lock (quota → follow-up) | `claude/prod-ai-route-hardening` | [#5](https://github.com/procoder257/ppt-ai/pull/5) | 🟩 |
+| P1-5 | Fix ThinkingDisplay hook bug + lint errors | `claude/prod-lint-fixes` | [#6](https://github.com/procoder257/ppt-ai/pull/6) | 🟩 |
+| P1-6 | Vitest runs without secrets | `claude/prod-test-harness` | [#7](https://github.com/procoder257/ppt-ai/pull/7) | 🟩 |
+| P1-7 | GitHub Actions CI | `claude/prod-ci` | [#8](https://github.com/procoder257/ppt-ai/pull/8) | 🟩 |
+| P2-1 | Prisma baseline migration + indexes | `claude/prod-db-migrations` | [#9](https://github.com/procoder257/ppt-ai/pull/9) | 🟩 |
+| P2-2 | `/api/health` endpoint | `claude/prod-health-headers` | [#10](https://github.com/procoder257/ppt-ai/pull/10) | 🟩 |
+| P2-3 | Security headers | `claude/prod-health-headers` | [#10](https://github.com/procoder257/ppt-ai/pull/10) | 🟩 |
+| P2-4 | Remove PII/noisy middleware logs | `claude/prod-middleware-logs` | [#11](https://github.com/procoder257/ppt-ai/pull/11) | 🟩 |
+| P2-5 | Private custom theme leak | `claude/prod-theme-access` | [#12](https://github.com/procoder257/ppt-ai/pull/12) | 🟩 |
+| P2-6 | Contact-sales validation, rate limit, email | `claude/prod-contact-sales` | [#13](https://github.com/procoder257/ppt-ai/pull/13) | 🟩 |
+| P2-7 | `.env.example` + `env.js` completeness | `claude/prod-env-hygiene` | [#14](https://github.com/procoder257/ppt-ai/pull/14) | 🟩 |
+| P2-8 | Sentry never initialized (no `instrumentation.ts`, client DSN unreadable) | `claude/prod-sentry-instrumentation` | [#15](https://github.com/procoder257/ppt-ai/pull/15) | 🟩 |
 
 ## 4. Deploy checklist (after PRs merge)
 
